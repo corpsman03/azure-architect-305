@@ -29,6 +29,10 @@ non-secret identifiers plus Key Vault names. The VM managed identity reads:
 - `entra-client-secret`
 - `flask-session-secret`
 
+The application reads `flask-session-secret` through managed identity when
+`SECRET_KEY` is not supplied, allowing sessions to survive process restarts
+without storing a Flask session secret in source or process configuration.
+
 ## Azure App Service
 
 Set the application startup command to:
@@ -86,3 +90,7 @@ repeat the validation commands.
 
 Stop/deallocate the VM when unused. Delete only the lab-specific resource group
 after verifying it contains no resources needed by another module.
+
+For a documented rebuild of the complete environment, use
+`infra/recovery/rebuild.ps1`. State capture and teardown are confirmation-gated;
+see `infra/recovery/README.md`.

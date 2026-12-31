@@ -91,3 +91,30 @@ def test_sso_login_uses_non_reserved_msal_scope(client, monkeypatch):
 
     assert response.status_code == 302
     assert response.headers['Location'] == 'https://login.example.test/authorize'
+
+
+def test_session_secret_prefers_explicit_environment_value(monkeypatch):
+    def fail_key_vault_read(*args):
+        raise AssertionError('Key Vault should not be read when SECRET_KEY is set')
+
+    monkeypatch.setattr(app_module, 'read_key_vault_secret', fail_key_vault_read)
+
+    assert app_module.resolve_session_secret(
+        'explicit-session-secret',
+        'vault-name',
+        'flask-session-secret',
+    ) == 'explicit-session-secret'
+
+
+def test_session_secret_uses_key_vault_when_configured(monkeypatch):
+    monkeypatch.setattr(
+        app_module,
+        'read_key_vault_secret',
+        lambda vault_name, secret_name: f'{vault_name}:{secret_name}',
+    )
+
+    assert app_module.resolve_session_secret(
+        None,
+        'vault-name',
+        'flask-session-secret',
+    ) == 'vault-name:flask-session-secret'

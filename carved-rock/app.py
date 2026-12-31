@@ -25,6 +25,14 @@ def read_key_vault_secret(vault_name, secret_name):
     return result.value
 
 
+def resolve_session_secret(explicit_secret, vault_name, secret_name):
+    if explicit_secret:
+        return explicit_secret
+    if vault_name:
+        return read_key_vault_secret(vault_name, secret_name)
+    return secrets.token_hex(32)
+
+
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///carved_rock.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -35,8 +43,16 @@ app.config['ENTRA_REDIRECT_URI'] = os.environ.get('ENTRA_REDIRECT_URI')
 app.config['PUBLIC_BASE_URL'] = os.environ.get('PUBLIC_BASE_URL')
 app.config['KEY_VAULT_NAME'] = os.environ.get('KEY_VAULT_NAME')
 app.config['KEY_VAULT_SECRET_NAME'] = os.environ.get('KEY_VAULT_SECRET_NAME', 'entra-client-secret')
+app.config['KEY_VAULT_SESSION_SECRET_NAME'] = os.environ.get(
+    'KEY_VAULT_SESSION_SECRET_NAME',
+    'flask-session-secret',
+)
 app.config['ENTRA_CLIENT_SECRET'] = os.environ.get('ENTRA_CLIENT_SECRET')
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
+app.config['SECRET_KEY'] = resolve_session_secret(
+    os.environ.get('SECRET_KEY'),
+    app.config['KEY_VAULT_NAME'],
+    app.config['KEY_VAULT_SESSION_SECRET_NAME'],
+)
 
 db.init_app(app)
 login_manager = LoginManager()

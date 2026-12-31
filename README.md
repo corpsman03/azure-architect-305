@@ -50,6 +50,13 @@ carved-rock/
 
 docs/
 └── labs/module-03-carved-rock-sso.md
+
+infra/
+└── recovery/
+    ├── current-state.json
+    ├── capture-state.ps1
+    ├── rebuild.ps1
+    └── teardown.ps1
 ```
 
 ## What this milestone teaches
@@ -78,6 +85,10 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
 
 Local mode deliberately keeps SSO disabled. Azure-mode values are documented in
 `carved-rock/.env.example` and the lab guide.
+
+The non-secret live deployment inventory and confirmation-gated teardown/rebuild
+process are documented in [infra/recovery/README.md](infra/recovery/README.md).
+No recovery script deletes resources unless explicitly invoked.
 
 ## Live v1 endpoints
 

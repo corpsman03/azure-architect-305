@@ -1,0 +1,94 @@
+{
+  "capturedAt": "2026-12-31T23:50:00+05:30",
+  "subscription": {
+    "id": "1c5ce423-eac3-48db-b9ba-17822ab2f3b8",
+    "tenantId": "c1eb37cf-a93d-4d49-a590-8106248f9982",
+    "name": "Visual Studio Professional Subscription"
+  },
+  "application": {
+    "repository": "https://github.com/corpsman03/azure-architect-305.git",
+    "sourcePath": "carved-rock",
+    "versionTag": "v1.1-module-03-recovery",
+    "healthPath": "/healthz",
+    "expectedHealth": {
+      "app": "carved-rock-fitness",
+      "status": "ok",
+      "version": "v1"
+    }
+  },
+  "vmHost": {
+    "resourceGroup": "AZURE-ARCHITECT",
+    "location": "centralindia",
+    "name": "azure-app01",
+    "sku": "Standard_D2as_v5",
+    "image": "Ubuntu 24.04 LTS",
+    "adminUsername": "azureuser",
+    "osDisk": {
+      "name": "azure-app01_OsDisk_1_9794471c93bf420fa700f7b0724f3193",
+      "sizeGiB": 128,
+      "sku": "StandardSSD_LRS"
+    },
+    "network": {
+      "vnet": "vnet-centralindia-1",
+      "addressPrefix": "10.0.0.0/16",
+      "subnet": "default",
+      "subnetPrefix": "10.0.0.0/24",
+      "nic": "azure-app01353",
+      "nsg": "azure-app01-nsg",
+      "publicIp": "azure-app01-ip",
+      "publicIpSku": "Standard",
+      "publicIpAllocation": "Static",
+      "dnsLabel": "azure-app01-learn",
+      "fqdn": "azure-app01-learn.centralindia.cloudapp.azure.com"
+    },
+    "runtime": {
+      "webServer": "Caddy",
+      "processServer": "Gunicorn",
+      "bind": "127.0.0.1:8000",
+      "service": "carved-rock.service"
+    }
+  },
+  "webHost": {
+    "resourceGroup": "azure-architect-learning-app-2026_group",
+    "location": "westus3",
+    "appName": "azure-architect-learning-app-2026",
+    "hostname": "azure-architect-learning-app-2026-hnfjdxdxbmc6bjht.westus3-01.azurewebsites.net",
+    "plan": "ASP-azurearchitectlearningapp2026gr-a5c5",
+    "sku": "F1",
+    "runtime": "Linux Python",
+    "startupCommand": "gunicorn --bind=0.0.0.0:8000 --workers 1 --preload --timeout 120 app:app"
+  },
+  "identity": {
+    "entraApplication": "carved-rock-azure-learning-v1",
+    "clientId": "1221f873-2fbb-479e-9978-8a0b4554a37c",
+    "signInAudience": "AzureADMyOrg",
+    "redirectUris": [
+      "https://azure-app01-learn.centralindia.cloudapp.azure.com/auth/callback",
+      "https://azure-architect-learning-app-2026-hnfjdxdxbmc6bjht.westus3-01.azurewebsites.net/auth/callback"
+    ],
+    "keyVault": "kv-azure-architect-31dec",
+    "keyVaultSecretNames": [
+      "entra-client-secret",
+      "flask-session-secret"
+    ],
+    "requiredRole": "Key Vault Secrets User"
+  },
+  "automaticResources": {
+    "networkWatcher": "NetworkWatcher_centralindia",
+    "resourceGroup": "NetworkWatcherRG",
+    "requiredForCurrentApp": false
+  },
+  "securityNotes": {
+    "secretsExported": false,
+    "publicSshKeyExported": false,
+    "vmIngress": "SSH and HTTPS restricted to the learner public IP",
+    "initialCaddyCertificateIssuance": "Temporary public port 80 access is required"
+  },
+  "rebuildLimitations": [
+    "Azure resource IDs and managed-identity object IDs will change.",
+    "The VM host key and TLS certificate will be regenerated.",
+    "The Entra client secret and Flask session secret should be regenerated.",
+    "SQLite is local to each host; this snapshot preserves the application and seeded v1 data, not unsaved user-created rows.",
+    "The Entra consent prompt may be shown again if the application registration is recreated."
+  ]
+}
