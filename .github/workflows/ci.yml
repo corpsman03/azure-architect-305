@@ -1,0 +1,26 @@
+name: Azure Architect 305 CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  carved-rock-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: carved-rock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: carved-rock/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+      - name: Run tests
+        run: pytest -q

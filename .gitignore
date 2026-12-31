@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and local Azure configuration
+.env
+.env.*
+!.env.example
+*.publishsettings
+*.pfx
+*.pem
+*.key
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build and deployment output
+build/
+dist/
+*.egg-info/
+*.zip
+carved-rock.log
